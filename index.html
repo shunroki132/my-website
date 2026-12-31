@@ -15,7 +15,7 @@
       } catch (e) {}
     })();
   </script>
-  <title>Dương Trần Gia Long • Digital Portfolio v82 (26002391)</title>
+  <title>Dương Trần Gia Long • Digital Portfolio v86 (26002391)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
@@ -6015,6 +6015,447 @@
   letter-spacing: 0.05em;
   color: var(--amber);
 }
+
+/* =====================================================================
+   v83 BIG UPGRADE:
+   1. Đồng bộ hiệu ứng lướt & vòng tròn trắng sáng sau con trỏ cho
+      cả ô Hồ sơ (.v55-hero-main) và ô Sinh viên (#home-identity-card)
+   2. Fix nút "Tài liệu & Liên hệ" (.btn-soft) nảy lên khi di chuột
+   3. Tăng độ nảy mượt mà cho 2 ô Ngành học & Mục tiêu (.v60-hero-box)
+   4. Ánh sáng chạy chéo rõ nét trên NỀN SÁNG & mở rộng sang 4 ô
+      "4 Nguyên tắc Làm việc Chuẩn mực cùng AI" (.charter-item)
+   ===================================================================== */
+
+/* 1. Vòng tròn trắng sáng theo con trỏ cho ô Hồ sơ & ô Sinh viên */
+.v55-hero-main,
+#home-identity-card {
+  position: relative !important;
+  overflow: hidden !important;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease !important;
+}
+
+.v55-hero-main::after,
+#home-identity-card::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  opacity: var(--v83-glow-op, 0) !important;
+  background: radial-gradient(
+    360px circle at var(--v83-glow-x, 50%) var(--v83-glow-y, 50%),
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(186, 230, 253, 0.26) 36%,
+    rgba(14, 165, 233, 0.06) 58%,
+    transparent 74%
+  ) !important;
+  transition: opacity 0.24s ease !important;
+  display: block !important;
+}
+
+html[data-theme="dark"] .v55-hero-main::after,
+html[data-theme="dark"] #home-identity-card::after {
+  background: radial-gradient(
+    360px circle at var(--v83-glow-x, 50%) var(--v83-glow-y, 50%),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(56, 189, 248, 0.16) 38%,
+    transparent 72%
+  ) !important;
+}
+
+/* Đưa nội dung nổi lên trên lớp vòng tròn sáng */
+.v55-hero-main > *,
+#home-identity-card > *:not(.v65-id-top-strip) {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Fix nút "Tài liệu & Liên hệ" (.btn-soft) nảy lên mượt như 2 nút bên trái */
+.btn-soft {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+.btn-soft:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(24, 136, 232, 0.14) !important;
+}
+.btn-soft:active:not(:disabled) {
+  transform: scale(0.98) translateY(0) !important;
+}
+html[data-theme="dark"] .btn-soft:hover:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(8, 168, 232, 0.24) !important;
+}
+
+/* 3. Tăng độ nảy mượt mà, nhẹ nhàng cho 2 ô Ngành học & Mục tiêu */
+.v60-hero-box {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+.v60-hero-box:hover {
+  transform: translateY(-6px) scale(1.015) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 14px 28px -10px rgba(24, 136, 232, 0.30) !important;
+}
+html[data-theme="dark"] .v60-hero-box:hover {
+  border-color: var(--accent-strong) !important;
+  box-shadow: 0 16px 32px -10px rgba(8, 168, 232, 0.38) !important;
+}
+
+/* 4. Ánh sáng chạy chéo rõ nét trên cả NỀN SÁNG & NỀN TỐI */
+@keyframes v83DiagSheen {
+  0%   { transform: translateX(-145%) skewX(-20deg); }
+  100% { transform: translateX(245%) skewX(-20deg); }
+}
+
+.charter-grid .charter-item {
+  position: relative !important;
+  overflow: hidden !important;
+  border-top: 3px solid var(--accent-border) !important;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease !important;
+}
+.charter-grid .charter-item:nth-child(1) { border-top-color: var(--accent) !important; }
+.charter-grid .charter-item:nth-child(2) { border-top-color: var(--amber) !important; }
+.charter-grid .charter-item:nth-child(3) { border-top-color: var(--teal) !important; }
+.charter-grid .charter-item:nth-child(4) { border-top-color: var(--accent-strong) !important; }
+
+.charter-grid .charter-item:hover {
+  transform: translateY(-6px) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 18px 36px -14px rgba(24, 136, 232, 0.28) !important;
+}
+
+#summary-reflection-section .card::after,
+.charter-grid .charter-item::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 52% !important;
+  transform: translateX(-145%) skewX(-20deg);
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+html[data-theme="light"] #summary-reflection-section .card::after,
+html[data-theme="light"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0) 0%,
+    rgba(56, 189, 248, 0.24) 30%,
+    rgba(255, 255, 255, 0.90) 50%,
+    rgba(56, 189, 248, 0.24) 70%,
+    rgba(14, 165, 233, 0) 100%
+  ) !important;
+}
+
+html[data-theme="dark"] #summary-reflection-section .card::after,
+html[data-theme="dark"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(56, 189, 248, 0.22) 32%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(56, 189, 248, 0.22) 68%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}
+
+#summary-reflection-section .card:hover::after,
+.charter-grid .charter-item:hover::after {
+  animation: v83DiagSheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1 !important;
+}
+
+
+/* =====================================================================
+   v84 PRO POLISH:
+   1. Tinh chỉnh kích thước & độ lan tỏa vòng tròn ánh sáng (spotlight glow)
+      ở 2 mục Hồ sơ (.v55-hero-main) và Sinh viên (#home-identity-card)
+      từ 360px -> 210px cho cân đối, gọn đẹp và đồng bộ với các thẻ phía dưới
+   2. Làm chậm vừa phải & mượt mà (smooth) dải ánh sáng chạy chéo ở mục
+      Tổng kết (#summary-reflection-section .card & .charter-item)
+      từ 0.95s -> 1.85s với easing chuẩn cubic-bezier(0.4, 0, 0.2, 1)
+   ===================================================================== */
+
+/* 1. Vòng tròn ánh sáng gọn, đồng bộ cho Hồ sơ & Sinh viên */
+.v55-hero-main::after,
+#home-identity-card::after {
+  background: radial-gradient(
+    210px circle at var(--v83-glow-x, 50%) var(--v83-glow-y, 50%),
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(186, 230, 253, 0.20) 34%,
+    rgba(14, 165, 233, 0.05) 60%,
+    transparent 76%
+  ) !important;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+html[data-theme="dark"] .v55-hero-main::after,
+html[data-theme="dark"] #home-identity-card::after {
+  background: radial-gradient(
+    210px circle at var(--v83-glow-x, 50%) var(--v83-glow-y, 50%),
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(56, 189, 248, 0.13) 36%,
+    rgba(14, 165, 233, 0.04) 60%,
+    transparent 76%
+  ) !important;
+}
+
+/* 2. Dải ánh sáng chạy chéo mục Tổng kết: tốc độ vừa phải & smooth */
+@keyframes v84DiagSheenSmooth {
+  0%   { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(250%) skewX(-20deg); opacity: 0; }
+}
+
+#summary-reflection-section .card:hover::after,
+.charter-grid .charter-item:hover::after {
+  animation: v84DiagSheenSmooth 1.85s cubic-bezier(0.4, 0, 0.2, 1) 1 !important;
+}
+
+html[data-theme="light"] #summary-reflection-section .card::after,
+html[data-theme="light"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0) 0%,
+    rgba(56, 189, 248, 0.16) 28%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(56, 189, 248, 0.16) 72%,
+    rgba(14, 165, 233, 0) 100%
+  ) !important;
+}
+
+html[data-theme="dark"] #summary-reflection-section .card::after,
+html[data-theme="dark"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(56, 189, 248, 0.16) 30%,
+    rgba(255, 255, 255, 0.30) 50%,
+    rgba(56, 189, 248, 0.16) 70%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}
+
+
+/* =====================================================================
+   v85 PRO MAX UPGRADE:
+   1. Fix dải ánh sáng chạy chéo nằm DƯỚI lớp chữ ở cả Light & Dark mode
+   2. Tối ưu tốc độ & độ mượt thanh chức năng (.desktop-nav) và
+      thanh chuyển chế độ (.view-switcher) — hết khựng nhịp đầu
+   3. Tối ưu render 6 chương khi bấm "Xem tất cả" (GPU-friendly)
+   ===================================================================== */
+
+/* 1. Dải ánh sáng chạy chéo NẰM DƯỚI CHỮ */
+#summary-reflection-section .card,
+.charter-grid .charter-item {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important; /* Khóa stacking context riêng */
+}
+
+/* Mọi phần tử nội dung (tiêu đề, pill, đoạn văn...) nổi lên trên dải sáng */
+#summary-reflection-section .card > *,
+.charter-grid .charter-item > * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Đưa lớp ánh sáng chéo xuống dưới cùng (z-index: 0) */
+#summary-reflection-section .card::after,
+.charter-grid .charter-item::after {
+  z-index: 0 !important;
+  width: 46% !important;
+  will-change: transform, opacity;
+  pointer-events: none !important;
+}
+
+/* Dịu lại độ sáng ở chế độ Sáng để chữ luôn sắc nét tuyệt đối */
+html[data-theme="light"] #summary-reflection-section .card::after,
+html[data-theme="light"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0) 0%,
+    rgba(56, 189, 248, 0.14) 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(56, 189, 248, 0.14) 70%,
+    rgba(14, 165, 233, 0) 100%
+  ) !important;
+}
+
+html[data-theme="dark"] #summary-reflection-section .card::after,
+html[data-theme="dark"] .charter-grid .charter-item::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(56, 189, 248, 0.14) 30%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(56, 189, 248, 0.14) 70%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}
+
+#summary-reflection-section .card:hover::after,
+.charter-grid .charter-item:hover::after {
+  animation: v84DiagSheenSmooth 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 !important;
+}
+
+/* 2. Thanh chức năng & View Switcher: mượt, phản hồi tức thì ở cả nhịp đầu */
+/* =====================================================================
+   v86 TEST UPGRADE:
+   - Khôi phục hiệu ứng wave (azureWaveFlow) cho các nút trượt màu xanh
+   - Bổ sung lớp ánh sáng lướt (sheen) mượt mà nhưng tối ưu GPU
+   - Giữ nguyên tốc độ trượt nhanh, không khựng nhịp đầu của v85
+   ===================================================================== */
+@keyframes v86AzureWaveFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.nav-slide-indicator,
+.view-slide-indicator {
+  position: absolute !important;
+  overflow: hidden !important;
+  background-image: linear-gradient(
+    115deg,
+    #0ea5e9 0%,
+    #1888e8 30%,
+    #38bdf8 50%,
+    #2563eb 72%,
+    #0ea5e9 100%
+  ) !important;
+  background-size: 240% 240% !important;
+  animation: v86AzureWaveFlow 6.5s ease-in-out infinite !important;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    box-shadow 0.25s ease !important;
+  will-change: transform, width, background-position;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Hiệu ứng ánh sáng lướt nhẹ trên nút xanh đang active */
+.nav-slide-indicator::after,
+.view-slide-indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.30) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: sheenGlide 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Khi người dùng kéo thả pill (drag), tạm dừng wave để bám tay mượt hơn */
+.nav-slide-indicator.is-dragging,
+.view-slide-indicator.is-dragging {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Tối ưu lại trên mobile (giảm tải GPU) */
+@media (max-width: 1079px) {
+  .nav-slide-indicator,
+  .view-slide-indicator {
+    animation: v86AzureWaveFlow 8.5s ease-in-out infinite !important;
+  }
+  .nav-slide-indicator::after,
+  .view-slide-indicator::after {
+    display: none;
+  }
+}
+
+.desktop-nav .nav-btn,
+.view-switcher .view-btn {
+  transition: color 0.16s ease, transform 0.14s ease !important;
+}
+
+/* 3. Giảm tải render nhịp đầu khi chuyển sang "Xem tất cả (6 chương)" */
+.projects-layout.is-all-mode .chapter-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--surface-solid) !important;
+}
+
+/* Tắt animation lồng nhiều tầng của từng block con khi xem 6 chương cùng lúc */
+.projects-layout.is-all-mode .chapter-card.chapter-animate .ch-header,
+.projects-layout.is-all-mode .chapter-card.chapter-animate .ch-kv-list,
+.projects-layout.is-all-mode .chapter-card.chapter-animate .ch-v45-section {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 4. Tối ưu tổng thể độ mượt */
+.chapter-card {
+  contain: layout style;
+}
+.chapter-animate {
+  animation-duration: 0.28s !important;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* =====================================================================
+   v86 FINAL — TỐI ƯU TỐC ĐỘ PHẢN HỒI KHI CHUYỂN MỤC (MƯỢT, ỔN ĐỊNH, NHẠY)
+   Không xóa bỏ bất kỳ hiệu ứng hay tính năng nào
+   ===================================================================== */
+.page-view.active {
+  animation: pageFadeIn 0.20s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  will-change: opacity, transform;
+}
+.page-view.active .card:not(.chapter-card),
+.page-view.active .kpi-card,
+.page-view.active .mastery-item,
+.page-view.active .hub-card,
+.page-view.active .charter-item {
+  animation: cardPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.nav-slide-indicator,
+.view-slide-indicator {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.20s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.14s ease,
+    box-shadow 0.22s ease !important;
+}
+.desktop-nav .nav-btn,
+.view-switcher .view-btn {
+  transition: color 0.14s ease, transform 0.12s ease !important;
+}
+.chapter-animate {
+  animation-duration: 0.22s !important;
+}
+/* Giảm nhẹ reflow khi chuyển tab bằng GPU layer riêng */
+.site-header {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
 </style>
 
 
@@ -7036,15 +7477,33 @@
     }
 
     function navigateTo(pageId, chapterId = null, targetSelector = null) {
+      const isSamePage = activePage === pageId;
       activePage = pageId;
-      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
-      const targetPage = document.getElementById(`page-${pageId}`);
-      if (targetPage) { void targetPage.offsetWidth; targetPage.classList.add('active'); if (window.runScrollReveal) window.runScrollReveal(targetPage); if (window.runCountersInView) window.runCountersInView(targetPage); }
 
+      // 1) Cập nhật nút active & trượt pill ngay lập tức trước khi mutate DOM lớn
       document.querySelectorAll('.nav-btn[data-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === pageId);
       });
       if (typeof updateNavIndicator === 'function') updateNavIndicator();
+
+      // 2) Chuyển trang mượt mà, không ép synchronous reflow khi không cần thiết
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const targetPage = document.getElementById(`page-${pageId}`);
+      if (targetPage) {
+        targetPage.classList.add('active');
+        if (isSamePage) {
+          requestAnimationFrame(() => {
+            if (window.runScrollReveal) window.runScrollReveal(targetPage);
+            if (window.runCountersInView) window.runCountersInView(targetPage);
+          });
+        } else {
+          requestAnimationFrame(() => {
+            if (window.runScrollReveal) window.runScrollReveal(targetPage);
+            if (window.runCountersInView) window.runCountersInView(targetPage);
+          });
+        }
+      }
+
       if (pageId === 'trien-lam') {
         if (typeof updateViewIndicator === 'function') requestAnimationFrame(() => updateViewIndicator(true));
         if (viewMode === 'single') {
@@ -9479,5 +9938,57 @@
     runScrollReveal();
     requestAnimationFrame(() => { updateNavIndicator(true); init3DParallaxTilt(); initSpotlightBorders(); initMagneticButtons(); runCountersInView(); initScrollRing(); });
   </script>
-    </body>
+    
+<script>
+  (function initV83HeroSpotlight() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const cards = document.querySelectorAll('.v55-hero-main, #home-identity-card');
+    cards.forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const px = (x / r.width) - 0.5;
+        const py = (y / r.height) - 0.5;
+        card.style.setProperty('--v83-glow-x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--v83-glow-y', `${y.toFixed(1)}px`);
+        card.style.setProperty('--v83-glow-op', '1');
+        card.style.transform = `perspective(1000px) rotateX(${(-py * 3.5).toFixed(2)}deg) rotateY(${(px * 3.5).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--v83-glow-op', '0');
+        card.style.transform = '';
+      });
+    });
+  })();
+</script>
+
+<script>
+  /* v85 Pro Max — Pre-warm indicator & smooth mode switching */
+  (function () {
+    function warmUpIndicators() {
+      requestAnimationFrame(() => {
+        if (typeof updateNavIndicator === 'function') updateNavIndicator();
+        if (typeof updateViewIndicator === 'function') updateViewIndicator(true);
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      warmUpIndicators();
+    } else {
+      window.addEventListener('load', warmUpIndicators, { once: true });
+    }
+
+    // Đồng bộ lại indicator ngay khi resize để tránh giật layout
+    let resizeRaf = null;
+    window.addEventListener('resize', () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        if (typeof updateNavIndicator === 'function') updateNavIndicator();
+        if (typeof updateViewIndicator === 'function') updateViewIndicator(true);
+      });
+    }, { passive: true });
+  })();
+</script>
+</body>
 </html>
